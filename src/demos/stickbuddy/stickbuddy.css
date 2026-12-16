@@ -1,0 +1,318 @@
+.sb-root {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1d2129;
+  background: #c9d3df;
+}
+
+.sb-wall {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 55% at 18% 22%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(45% 50% at 85% 30%, rgba(163, 186, 214, 0.65), transparent 70%),
+    radial-gradient(70% 60% at 60% 100%, rgba(214, 200, 182, 0.7), transparent 70%),
+    linear-gradient(165deg, #d7e0ea 0%, #c5d0dd 45%, #d9d2c6 100%);
+}
+
+/* icône du bureau */
+.sb-icon {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #1d2129;
+  cursor: pointer;
+  z-index: 5;
+}
+.sb-icon:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+.sb-icon:focus-visible {
+  outline: 2px solid #2f5fd0;
+  outline-offset: 1px;
+}
+.sb-icon-tile {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #ffffff, #e6ebf2);
+  box-shadow: 0 1px 3px rgba(20, 30, 50, 0.25);
+  color: #2f5fd0;
+}
+.sb-icon-label {
+  font-size: 11.5px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+/* fenêtres */
+.sb-win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 30, 50, 0.14);
+  box-shadow: 0 10px 28px rgba(20, 30, 50, 0.22), 0 2px 6px rgba(20, 30, 50, 0.12);
+  overflow: hidden;
+}
+.sb-title {
+  flex: none;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 11px;
+  background: #f2f4f7;
+  border-bottom: 1px solid #e3e6eb;
+  cursor: grab;
+  touch-action: none;
+}
+.sb-title:active {
+  cursor: grabbing;
+}
+.sb-title-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #2a2f38;
+}
+.sb-close {
+  width: 38px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #3a404b;
+  cursor: pointer;
+}
+.sb-close:hover {
+  background: #d8463b;
+  color: #fff;
+}
+.sb-close:focus-visible {
+  outline: 2px solid #2f5fd0;
+  outline-offset: -2px;
+}
+.sb-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Notes */
+.sb-notes {
+  height: 100%;
+  padding: 12px 16px;
+  background: repeating-linear-gradient(#fffdf6, #fffdf6 25px, #eee8d6 25px, #eee8d6 26px);
+  background-position: 0 6px;
+}
+.sb-notes-h {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #4a3f1f;
+}
+.sb-notes ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 26px;
+  color: #3b3628;
+}
+.sb-compact .sb-notes ul {
+  font-size: 12px;
+}
+
+/* Photos */
+.sb-photos {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  padding: 8px;
+  background: #f6f7f9;
+}
+.sb-compact .sb-photos {
+  grid-template-columns: repeat(2, 1fr);
+}
+.sb-ph {
+  border-radius: 5px;
+}
+.sb-ph-0 { background: linear-gradient(180deg, #9fc4e8 0 55%, #6d9a5b 55% 100%); }
+.sb-ph-1 { background: radial-gradient(circle at 70% 30%, #ffd38a 0 14%, transparent 15%), linear-gradient(180deg, #f3b48b, #b3657a); }
+.sb-ph-2 { background: linear-gradient(180deg, #cfe3ef 0 60%, #3f6f8f 60% 100%); }
+.sb-ph-3 { background: linear-gradient(135deg, #d9c7a7, #8f7a5a); }
+.sb-ph-4 { background: radial-gradient(circle at 30% 35%, #ffffff 0 10%, transparent 11%), linear-gradient(180deg, #2b3b62, #53709e); }
+.sb-ph-5 { background: linear-gradient(180deg, #e7efe0 0 50%, #a7c48f 50% 100%); }
+
+/* Musique */
+.sb-music {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: #fbfbfd;
+}
+.sb-cover {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  border-radius: 8px;
+  background: radial-gradient(circle at 35% 40%, #f6c27a 0 18%, transparent 19%), linear-gradient(140deg, #c2574a, #5b2a4a);
+}
+.sb-track {
+  flex: 1;
+  min-width: 0;
+}
+.sb-track-t {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.sb-track-a {
+  margin: 2px 0 8px;
+  font-size: 12px;
+  color: #5d6470;
+}
+.sb-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: #e1e4ea;
+  overflow: hidden;
+}
+.sb-bar span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  background: #2f5fd0;
+}
+.sb-bar .sb-bar-run {
+  animation: sb-progress 30s linear infinite;
+}
+@keyframes sb-progress {
+  from { width: 38%; }
+  to { width: 100%; }
+}
+.sb-ctrls {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.sb-ctrls button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #eceff4;
+  color: #2a2f38;
+  cursor: pointer;
+}
+.sb-ctrls .sb-play {
+  background: #2f5fd0;
+  color: #fff;
+}
+.sb-ctrls button:focus-visible,
+.sb-app:focus-visible {
+  outline: 2px solid #2f5fd0;
+  outline-offset: 2px;
+}
+
+/* barre des tâches */
+.sb-taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(244, 246, 249, 0.9);
+  border-top: 1px solid rgba(20, 30, 50, 0.12);
+  z-index: 40;
+}
+.sb-apps {
+  display: flex;
+  gap: 6px;
+}
+.sb-app {
+  position: relative;
+  width: 38px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #59606c;
+  cursor: pointer;
+}
+.sb-app:hover {
+  background: rgba(20, 30, 50, 0.07);
+}
+.sb-app-open {
+  color: #2f5fd0;
+}
+.sb-app-open::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 14px;
+  height: 3px;
+  margin-left: -7px;
+  border-radius: 2px;
+  background: #2f5fd0;
+}
+.sb-clock {
+  position: absolute;
+  right: 14px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #2a2f38;
+}
+.sb-date {
+  font-size: 11px;
+  color: #5d6470;
+}
+
+.sb-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-bar .sb-bar-run {
+    animation: none;
+  }
+}

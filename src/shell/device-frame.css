@@ -1,0 +1,153 @@
+/* Cadres dessinés autour des démos : téléphone, navigateur, écran, fenêtre. */
+
+.frame-box {
+  position: relative;
+  flex: none;
+}
+
+.frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  transform-origin: 0 0;
+}
+
+.frame *,
+.frame *::before,
+.frame *::after {
+  box-sizing: border-box;
+}
+
+.frame-screen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  contain: layout paint;
+  background: #fff;
+  color: #111;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  font-stretch: 100%;
+  font-weight: 400;
+  line-height: normal;
+  text-align: left;
+  letter-spacing: normal;
+}
+
+/* Téléphone */
+.frame-phone {
+  padding: 10px;
+  border-radius: 46px;
+  background: #16171b;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.1),
+    0 46px 80px -34px rgba(0, 0, 0, 0.6),
+    0 14px 26px -14px rgba(0, 0, 0, 0.4);
+}
+.frame-phone .frame-screen {
+  border-radius: 36px;
+}
+
+/* Navigateur */
+.frame-browser {
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow:
+    0 46px 80px -34px rgba(0, 0, 0, 0.5),
+    0 14px 26px -14px rgba(0, 0, 0, 0.3);
+}
+.frame-bar {
+  height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px;
+  background: #eef0f3;
+  border-bottom: 1px solid #d9dde3;
+}
+.frame-dots {
+  display: flex;
+  gap: 7px;
+}
+.frame-dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #c9ced6;
+}
+.frame-url {
+  flex: 1;
+  min-width: 0;
+  height: 27px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: #fff;
+  color: #4b5563;
+  font: 500 12.5px/27px system-ui, 'Segoe UI', sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Écran d'ordinateur */
+.frame-desktop {
+  padding: 10px;
+  border-radius: 16px;
+  background: #16171b;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.1),
+    0 46px 80px -34px rgba(0, 0, 0, 0.6),
+    0 14px 26px -14px rgba(0, 0, 0, 0.4);
+}
+.frame-desktop .frame-screen {
+  border-radius: 7px;
+}
+
+/* Fenêtre d'application */
+.frame-window {
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 46px 80px -34px rgba(0, 0, 0, 0.6),
+    0 14px 26px -14px rgba(0, 0, 0, 0.4);
+}
+.frame-titlebar {
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 14px;
+  background: #f1f2f4;
+  color: #1f2328;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+.frame-tone-dark.frame-window {
+  background: #14161a;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.frame-tone-dark .frame-titlebar {
+  background: #1b1d22;
+  color: #e7e9ee;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+.frame-title {
+  font: 600 12.5px/1 system-ui, 'Segoe UI', sans-serif;
+}
+.frame-winbtns {
+  display: flex;
+  height: 100%;
+}
+.frame-winbtns svg {
+  width: 46px;
+  height: 100%;
+  padding: 13px 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.75;
+}
