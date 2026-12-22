@@ -39,7 +39,11 @@ function useFit(id: DemoId, cell: React.RefObject<HTMLDivElement | null>): Fit |
       // Sur grand écran, la démo doit tenir dans la fenêtre sans faire défiler la page,
       // sauf si elle en deviendrait illisible.
       const minH = tall ? 600 : outer.h * 0.8
-      const top = el.getBoundingClientRect().top + window.scrollY
+      // La place se compte depuis la rangée des projets (repère `data-fit-top`) : c'est elle qui
+      // vient en haut de la fenêtre quand on ouvre un projet. Sans repère, depuis le haut de la page.
+      const anchor = document.querySelector('[data-fit-top]')
+      const from = anchor ? anchor.getBoundingClientRect().top : -window.scrollY
+      const top = el.getBoundingClientRect().top - from
       const room = desktop ? window.innerHeight - top - 18 : window.innerHeight - 24
       const availH = Math.max(room, minH)
       const scale = Math.round(Math.min(1, availW / outer.w, availH / outer.h) * 1000) / 1000

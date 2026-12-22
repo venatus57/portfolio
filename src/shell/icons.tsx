@@ -95,6 +95,14 @@ export function AppIcon({ id }: { id: DemoId }) {
   }
 }
 
+export function LinkedInMark() {
+  return (
+    <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor" fillRule="evenodd">
+      <path d="M2.2 0h11.6A2.2 2.2 0 0 1 16 2.2v11.6a2.2 2.2 0 0 1-2.2 2.2H2.2A2.2 2.2 0 0 1 0 13.8V2.2A2.2 2.2 0 0 1 2.2 0Zm.3 6.1v7h2.2v-7H2.5Zm1.1-3.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm2.7 3.5v7h2.2V9.4c0-1 .5-1.6 1.3-1.6s1.2.6 1.2 1.6v3.7h2.2V9c0-2-1-3.1-2.7-3.1-.9 0-1.6.4-2 1v-.8H6.3Z" />
+    </svg>
+  )
+}
+
 export function GitHubMark() {
   return (
     <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor">

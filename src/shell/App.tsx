@@ -2,15 +2,23 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Keyb
 import {
   AUDIENCES,
   AUDIENCE_ORDER,
-  GITHUB_URL,
+  NETWORKS,
   audienceHref,
   type Audience,
+  type Network,
 } from '../content/audiences'
 import { PROJECTS, PROJECT_BY_ID } from '../content/projects'
 import { DEMO_FRAMES, isDemoId, type DemoId } from '../demos/types'
 import { FittedDemo } from './FittedDemo'
-import { AppIcon, GitHubMark } from './icons'
+import { AppIcon, GitHubMark, LinkedInMark } from './icons'
+import { Portrait } from './Portrait'
 import './app.css'
+
+const NETWORK_ORDER: Network[] = ['github', 'linkedin']
+
+function NetworkMark({ network }: { network: Network }) {
+  return network === 'github' ? <GitHubMark /> : <LinkedInMark />
+}
 
 function projectFromHash(): DemoId {
   const id = location.hash.slice(1)
@@ -28,11 +36,15 @@ export function App({ audience }: { audience: Audience }) {
   const next = PROJECTS[(index + 1) % PROJECTS.length]
   const layout = DEMO_FRAMES[id].kind === 'phone' ? 'phone' : 'wide'
 
-  const open = useCallback((target: DemoId, scrollToTop = false) => {
+  // Ouvrir un projet amène ses icônes en haut de la fenêtre : la démo tient alors entière à l'écran.
+  const open = useCallback((target: DemoId, glide = true) => {
     setAccent(null)
     setId(target)
     history.replaceState(null, '', `#${target}`)
-    if (scrollToTop) window.scrollTo({ top: 0 })
+    const bar = dock.current
+    if (!bar || Math.abs(bar.getBoundingClientRect().top) < 4) return
+    const calm = !glide || matchMedia('(prefers-reduced-motion: reduce)').matches
+    bar.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
   }, [])
 
   useEffect(() => {
@@ -60,6 +72,8 @@ export function App({ audience }: { audience: Audience }) {
     dock.current?.querySelector<HTMLButtonElement>(`[data-project="${target.id}"]`)?.focus()
   }
 
+  const contactOrder: Network[] = [content.contact.first, ...NETWORK_ORDER.filter((n) => n !== content.contact.first)]
+
   const style = {
     '--bg': bg,
     '--ink': ink,
@@ -71,12 +85,25 @@ export function App({ audience }: { audience: Audience }) {
   return (
     <div className="pf-page" style={style}>
       <header className="pf-top">
-        <div className="pf-id">
-          <p className="pf-name">Kylian</p>
-          <p className="pf-tagline">{content.tagline}</p>
+        <Portrait className="pf-me-photo" alt="Portrait de Kylian" />
+        <p className="pf-name">Kylian</p>
+        <p className="pf-tagline">{content.tagline}</p>
+        <div className="pf-me-text">
+          {content.about.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
         </div>
 
-        <nav className="pf-dock" aria-label="Projets" ref={dock} onKeyDown={onDockKey}>
+        <div className="pf-links">
+          {NETWORK_ORDER.map((network) => (
+            <a className="pf-gh" href={NETWORKS[network].url} key={network}>
+              <NetworkMark network={network} />
+              <span>{NETWORKS[network].name}</span>
+            </a>
+          ))}
+        </div>
+
+        <nav className="pf-dock" aria-label="Projets" ref={dock} data-fit-top onKeyDown={onDockKey}>
           {PROJECTS.map((p) => (
             <button
               key={p.id}
@@ -90,11 +117,6 @@ export function App({ audience }: { audience: Audience }) {
             </button>
           ))}
         </nav>
-
-        <a className="pf-gh" href={GITHUB_URL}>
-          <GitHubMark />
-          <span>GitHub</span>
-        </a>
       </header>
 
       <main>
@@ -140,7 +162,7 @@ export function App({ audience }: { audience: Audience }) {
                 </a>
               )}
               <p className="pf-note">{project.demoNote}</p>
-              <button type="button" className="pf-next" onClick={() => open(next.id, true)}>
+              <button type="button" className="pf-next" onClick={() => open(next.id, false)}>
                 Projet suivant : {next.name}
               </button>
             </div>
@@ -167,10 +189,14 @@ export function App({ audience }: { audience: Audience }) {
           <div className="pf-about-block">
             <h2>{content.contact.title}</h2>
             <p>{content.contact.text}</p>
-            <a className="pf-cta" href={GITHUB_URL}>
-              <GitHubMark />
-              {content.contact.button}
-            </a>
+            <div className="pf-cta-row">
+              {contactOrder.map((network, i) => (
+                <a className={i === 0 ? 'pf-cta' : 'pf-cta pf-cta-quiet'} href={NETWORKS[network].url} key={network}>
+                  <NetworkMark network={network} />
+                  {NETWORKS[network].button}
+                </a>
+              ))}
+            </div>
           </div>
         </section>
       </main>
